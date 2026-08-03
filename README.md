@@ -63,7 +63,7 @@ Configure both plugins in this exact order:
   "$schema": "https://opencode.ai/config.json",
   "plugin": [
     "superpowers@git+https://github.com/obra/superpowers.git",
-    "nanopowers@git+https://github.com/elderkeltir/nanopowers.git#v0.2.0"
+    "nanopowers@git+https://github.com/elderkeltir/nanopowers.git#v0.2.1"
   ]
 }
 ```
