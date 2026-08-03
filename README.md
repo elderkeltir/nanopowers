@@ -1,12 +1,20 @@
 # Nanopowers
 
-Nanopowers is a small OpenCode workflow plugin tailored to HuRenderer. It coexists with Superpowers and provides a lighter workflow when explicitly selected.
+Nanopowers is a small local OpenCode workflow plugin. It coexists with Superpowers and provides a lighter workflow when explicitly selected.
 
-The plugin is path-guarded. It registers no hooks or skills outside:
+The globally installed plugin is available in every local project. New sessions still default to Superpowers, so Nanopowers remains dormant until explicitly selected.
 
-```text
-C:\Users\aburs\source\repos\HuRenderer
-```
+## Policy Boundary
+
+Nanopowers owns reusable workflow behavior. Project-specific commands and policies remain in repository instructions instead of being repeated in every skill.
+
+Instruction precedence is:
+
+1. Direct user instructions.
+2. Repository instructions such as `CLAUDE.md` or `AGENTS.md`.
+3. Generic Nanopowers defaults.
+
+Repositories should document technology-specific verification commands, branch and commit policy, runtime permissions, debugging approval gates, and domain-specific review concerns when they differ from generic defaults.
 
 ## Workflow Modes
 
@@ -37,33 +45,34 @@ The user does not need to name individual skills. Natural-language intent select
 
 Ordinary clear implementation requests load no Nanopowers skill. A request to design and plan loads `nanopowers-design` first and `nanopowers-planning` only after design approval.
 
-## Token Budget
+## Defaults
 
 - Bootstrap target: no more than about 600 tokens.
 - Individual skill target: no more than about 1,200 tokens.
 - Skills load only on definite triggers and never twice in one workflow.
-- Project-specific commands and policies remain in HuRenderer's `CLAUDE.md` instead of being repeated in every skill.
+- Do not force designs, plans, TDD, automated tests, worktrees, subagents, documents, commits, or runtime execution.
+- Prefer the smallest repository-supported non-test build or check before completion claims.
+- Run tests only when the user explicitly requests them or repository instructions explicitly require them.
 
-## Activation
+## Installation
 
 Configure both plugins in this exact order:
 
 ```json
 {
   "$schema": "https://opencode.ai/config.json",
-  "instructions": ["C:/Users/aburs/.config/opencode/INSTRUCTIONS.md"],
   "plugin": [
     "superpowers@git+https://github.com/obra/superpowers.git",
-    "file:///C:/Users/aburs/nanopowers/plugin.js"
+    "nanopowers@git+https://github.com/elderkeltir/nanopowers.git#v0.2.0"
   ]
 }
 ```
 
-Quit and restart OpenCode after changing plugin configuration. Configuration is not hot-reloaded.
+Keep Superpowers before Nanopowers, then quit and restart OpenCode. Plugins and configuration files are not hot-reloaded.
 
 ## Removal
 
-Remove the Nanopowers plugin entry from the global OpenCode config and restart OpenCode. Superpowers will continue working normally. The package does not modify HuRenderer or install dependencies.
+Remove the Nanopowers plugin entry from the global OpenCode config and restart OpenCode. Superpowers will continue working normally. The package does not modify projects or install dependencies.
 
 ## Origin And License
 

@@ -3,7 +3,6 @@ import path from "path";
 import { fileURLToPath } from "url";
 
 const pluginDir = path.dirname(fileURLToPath(import.meta.url));
-const projectRoot = normalizePath("C:/Users/aburs/source/repos/HuRenderer");
 const skillsDir = path.join(pluginDir, "skills");
 const bootstrapPath = path.join(pluginDir, "bootstrap.md");
 const nanopowersMarker = "<NANOPOWERS_BOOTSTRAP>";
@@ -32,24 +31,6 @@ const superpowersSkills = new Set(fallbackSuperpowersSkills);
 const sessionModes = new Map();
 let bootstrapCache;
 let superpowersInitializedFirst = false;
-
-function normalizePath(value) {
-  if (!value || typeof value !== "string") {
-    return null;
-  }
-
-  return path.resolve(value).toLowerCase();
-}
-
-function isInsideHuRenderer(directory) {
-  const candidate = normalizePath(directory);
-  if (!candidate) {
-    return false;
-  }
-
-  const relative = path.relative(projectRoot, candidate);
-  return relative === "" || (!relative.startsWith("..") && !path.isAbsolute(relative));
-}
 
 function getBootstrap() {
   if (bootstrapCache !== undefined) {
@@ -206,10 +187,6 @@ async function recoverSessionMode(client, sessionID, directory) {
 }
 
 export default async ({ client, directory }) => {
-  if (!isInsideHuRenderer(directory)) {
-    return {};
-  }
-
   async function modeForSession(sessionID) {
     if (!sessionModes.has(sessionID)) {
       sessionModes.set(sessionID, await recoverSessionMode(client, sessionID, directory));
